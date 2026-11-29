@@ -22,6 +22,7 @@ New chart: let the release workflow do the first push. A package pushed by hand 
 
 | Chart | Description |
 | --- | --- |
+| [reloading](charts/reloading) | [Digital reloading logbook: components, loads, case and cartridge batches, velocity series](https://github.com/thomashoell/reloading) |
 | [sunspec-exporter](charts/sunspec-exporter) | [Prometheus exporter for SunSpec/Modbus PV inverters](https://github.com/thomashoell/sunspec-exporter) |
 
 # Releases
@@ -36,9 +37,10 @@ Same pipeline as [dreitier/helm-charts](https://github.com/dreitier/helm-charts)
   `CHANGELOG.md`, tags `<chart>-<version>` and pushes with the GitHub App `thomashoell-release-bot` (the only
   actor allowed to push to `main`).
 - chart-releaser packages unreleased versions, creates the GitHub release and updates `index.yaml` on `gh-pages`.
-- Dependabot keeps image tags, chart dependencies, actions and pre-commit hooks up to date – except
-  sunspec-exporter: its release workflow sends a `repository_dispatch` (`sunspec-exporter-released`), and
-  `update-sunspec-exporter.yaml` opens/updates the PR `update/sunspec-exporter` that bumps `image.tag`
-  (patch → `fix`, minor → `feat`, major → `feat!`). Run it by hand via *Actions → Update sunspec-exporter*.
+- Dependabot keeps image tags, chart dependencies, actions and pre-commit hooks up to date – except the images
+  of sunspec-exporter and reloading: their release workflows send a `repository_dispatch`
+  (`sunspec-exporter-released`, `reloading-released`), and `update-sunspec-exporter.yaml` /
+  `update-reloading.yaml` open or update the PR `update/<chart>` that bumps `image.tag`
+  (patch → `fix`, minor → `feat`, major → `feat!`). Run them by hand via *Actions → Update <chart>*.
 
 Local checks: `pip install pre-commit && pre-commit install`, `pre-commit run --all-files`.

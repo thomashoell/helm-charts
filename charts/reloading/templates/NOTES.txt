@@ -1,0 +1,29 @@
+reloading {{ .Chart.AppVersion }} is starting. The first start creates the database schema and loads the master data.
+
+{{- if .Values.ingress.enabled }}
+
+URL:
+{{- range $host := .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}/
+{{- end }}
+
+Redirect URI to allow in the client "{{ .Values.oidc.clientId }}":
+{{- range $host := .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ $host.host }}/login/oauth2/code/keycloak
+{{- end }}
+{{- else }}
+
+No ingress: reach the application with
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "reloading.fullname" . }} 8080:{{ .Values.service.port }}
+and allow the redirect URI http://localhost:8080/login/oauth2/code/keycloak in the client "{{ .Values.oidc.clientId }}".
+{{- end }}
+
+Roles come from the client roles admin, editor and viewer of that client; without a role a user only reads.
+{{- if gt (int .Values.replicaCount) 1 }}
+
+WARNING: replicaCount is {{ .Values.replicaCount }}. Sessions are kept in memory, so the ingress needs sticky sessions.
+{{- end }}
+
+Logs:   kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "reloading.fullname" . }}
+Health: kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "reloading.fullname" . }} 8081:{{ .Values.service.managementPort }}
+        curl http://localhost:8081/actuator/health
