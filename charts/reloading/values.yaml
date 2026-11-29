@@ -1,0 +1,158 @@
+# Default values for reloading.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Sessions are kept in memory: with more than one replica the ingress needs sticky sessions.
+replicaCount: 1
+
+image:
+  repository: ghcr.io/thomashoell/reloading
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# PostgreSQL >= 18 (the schema uses uuidv7()). The application creates and updates its schema at startup
+# (Liquibase), so the user needs to own the database or its schema "public".
+database:
+  # Host name of the PostgreSQL server. Required.
+  host: ""
+  port: 5432
+  name: reloading
+  # Parameters appended to the JDBC URL, e.g. "sslmode=verify-full"
+  parameters: ""
+  username: reloading
+  # Stored in a Secret created by the chart. Prefer existingSecret.
+  password: ""
+  # Existing Secret with user name and password instead of username/password above,
+  # e.g. the "<cluster>-app" secret of CloudNativePG
+  existingSecret: ""
+  existingSecretUsernameKey: username
+  existingSecretPasswordKey: password
+
+# Login with OpenID Connect. The application is made for Keycloak: the role of a user comes from the client
+# roles admin, editor and viewer of this client (claim resource_access.<clientId>.roles). Without a role a
+# user is a viewer. See the README for the setup of the client.
+oidc:
+  # Issuer, e.g. https://keycloak.example.com/realms/example. Required.
+  issuerUri: ""
+  clientId: reloading
+  # Stored in a Secret created by the chart. Prefer existingSecret.
+  clientSecret: ""
+  # Existing Secret with the client secret instead of clientSecret above
+  existingSecret: ""
+  existingSecretKey: client-secret
+
+# The application builds the redirect URI of the login from the request. Behind an ingress or another reverse
+# proxy it has to trust the X-Forwarded-* headers for that; switch this off if clients reach the pod directly.
+forwardHeaders: true
+
+# JVM options (JAVA_TOOL_OPTIONS). The heap follows the memory limit of the container.
+javaOpts: "-XX:MaxRAMPercentage=75"
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+  # the application doesn't talk to the Kubernetes API
+  automountServiceAccountToken: false
+
+podAnnotations: {}
+
+# The image runs as non-root user 65532.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+# The root filesystem is read-only; /tmp is an emptyDir (uploads, Tomcat work directory).
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  # the application
+  port: 80
+  # health and metrics; no login is needed there, so it must never be routed by an ingress
+  managementPort: 8081
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  # cert-manager.io/cluster-issuer: letsencrypt
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+# The first start creates the schema and loads the master data; give the JVM about a CPU for a quick start.
+resources: {}
+# requests:
+#   cpu: 100m
+#   memory: 384Mi
+# limits:
+#   memory: 512Mi
+
+# How long the application may take to start before it is restarted: failureThreshold * periodSeconds
+startupProbe:
+  periodSeconds: 5
+  failureThreshold: 60
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# Database password and client secret are read at startup only. A change made with `helm upgrade` to the Secret
+# of this chart already restarts the pod (checksum annotation). Enable this to also restart it if an existing
+# secret is changed outside of Helm, e.g. managed by External Secrets or rotated by hand.
+# Requires Stakater Reloader (https://github.com/stakater/Reloader) in the cluster.
+reloader:
+  enabled: false
+
+# Scrapes /actuator/prometheus on the management port. Requires the Prometheus Operator.
+serviceMonitor:
+  enabled: false
+  interval: ""
+  # additional labels, e.g. to match the serviceMonitorSelector of Prometheus
+  labels: {}
+
+extraVolumes: []
+#  - name: ca-bundle
+#    configMap:
+#      name: ca-bundle
+
+extraVolumeMounts: []
+#  - name: ca-bundle
+#    mountPath: /etc/ssl/certs/custom-trust-bundle.crt
+#    subPath: ca-bundle.crt
+#    readOnly: true
+
+# Any Spring Boot property can be set as environment variable, e.g. the log level
+extraEnv: []
+#  - name: LOGGING_LEVEL_ROOT
+#    value: WARN
+
+# existing secrets whose keys are injected as environment variables
+extraEnvFrom: []
+#  - name: custom-secret

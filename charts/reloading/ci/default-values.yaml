@@ -1,0 +1,16 @@
+# values for "ct lint": the chart refuses to render without a database host and an OIDC issuer
+database:
+  host: postgres.example.svc
+  password: not-a-real-password
+oidc:
+  issuerUri: https://keycloak.example.com/realms/example
+  clientSecret: not-a-real-secret
+ingress:
+  enabled: true
+  hosts:
+    - host: reloading.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+serviceMonitor:
+  enabled: true

@@ -1,0 +1,4 @@
+# only for linting and testing the chart
+ci/
+package.json
+CHANGELOG.md
