@@ -1,3 +1,9 @@
+## reloading [1.9.0](https://github.com/thomashoell/helm-charts/compare/reloading-1.8.0...reloading-1.9.0) (2026-11-30)
+
+### Features
+
+* **reloading:** Recreate statt RollingUpdate wegen Liquibase-Migrationen ([#21](https://github.com/thomashoell/helm-charts/issues/21)) ([b080f54](https://github.com/thomashoell/helm-charts/commit/b080f546f138949e960feb9d10fb74951f8ba849))
+
 ## reloading [1.8.0](https://github.com/thomashoell/helm-charts/compare/reloading-1.7.0...reloading-1.8.0) (2026-11-30)
 
 ### Features
