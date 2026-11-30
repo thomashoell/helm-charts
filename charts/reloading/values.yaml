@@ -5,6 +5,11 @@
 # Sessions are kept in memory: with more than one replica the ingress needs sticky sessions.
 replicaCount: 1
 
+# Recreate: the old pod is gone before the new one migrates the schema (Liquibase). With a rolling update the old
+# version would run against the new schema for a while. Costs a few seconds of downtime per release.
+strategy:
+  type: Recreate
+
 image:
   repository: ghcr.io/thomashoell/reloading
   tag: "1.10.0"
