@@ -1,3 +1,9 @@
+## reloading [1.7.0](https://github.com/thomashoell/helm-charts/compare/reloading-1.6.0...reloading-1.7.0) (2026-11-30)
+
+### Features
+
+* **reloading:** update reloading to 1.9.0 ([#19](https://github.com/thomashoell/helm-charts/issues/19)) ([f694c80](https://github.com/thomashoell/helm-charts/commit/f694c801b3e06303b0a9efd5d6063a0c2f4cc5eb))
+
 ## reloading [1.6.0](https://github.com/thomashoell/helm-charts/compare/reloading-1.5.0...reloading-1.6.0) (2026-11-30)
 
 ### Features
