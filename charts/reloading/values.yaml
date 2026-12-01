@@ -12,7 +12,7 @@ strategy:
 
 image:
   repository: ghcr.io/thomashoell/reloading
-  tag: "1.19.0"
+  tag: "1.20.0"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
