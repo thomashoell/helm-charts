@@ -2,6 +2,8 @@
 formatter:
   type: basic
   retain_line_breaks_single: true
-  pad_line_comments: 2
+  # one space, like Renovate writes it when it pins an action (uses: owner/action@<sha> # v1) – with two, every
+  # such PR would fail the pre-commit check
+  pad_line_comments: 1
   trim_trailing_whitespace: true
   eof_newline: true

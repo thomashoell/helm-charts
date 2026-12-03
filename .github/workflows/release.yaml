@@ -1,4 +1,3 @@
----
 name: Release Charts
 
 on:
@@ -18,7 +17,7 @@ jobs:
   release:
     permissions:
       contents: write
-      packages: write   # OCI copies of the charts on GHCR
+      packages: write # OCI copies of the charts on GHCR
     runs-on: ubuntu-latest
     steps:
       # One release per chart with multi-semantic-release (dreitier/shared-ci-components): npm workspaces
@@ -29,7 +28,7 @@ jobs:
       - name: Version charts
         id: version
         # v1.4.0 is the first release with @semantic-release/exec (prepareCmd in .releaserc.json)
-        uses: dreitier/shared-ci-components/multi-semantic-release@58a8cb9e21175302f10c5254d74e55c9af22485e  # v1.4.0
+        uses: dreitier/shared-ci-components/multi-semantic-release@58a8cb9e21175302f10c5254d74e55c9af22485e # v1.4.0
         with:
           app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -37,7 +36,7 @@ jobs:
       # cr index pushes to gh-pages with the app token (persisted by the checkout below)
       - name: Create GitHub App token
         id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -119,7 +118,7 @@ jobs:
         if: steps.package.outputs.packaged == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
+        run: |-
           echo "$GH_TOKEN" | helm registry login ghcr.io --username "${{ github.actor }}" --password-stdin
           for pkg in .cr-release-packages/*.tgz; do
             helm push "$pkg" "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/charts"

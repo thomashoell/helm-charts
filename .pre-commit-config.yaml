@@ -14,12 +14,13 @@ repos:
         # templates/ and files/ contain Go templates (rendered with tpl), not plain YAML
         exclude: ^charts/[^/]+/(templates|files)/
 
-  # formats Chart.yaml / values.yaml (Go templates are left alone)
+  # formats every YAML file yamllint checks below (workflows, chart metadata and values, these config files), so
+  # what yamllint would report is fixed instead; templates/ and files/ are Go templates and left alone
   - repo: https://github.com/google/yamlfmt
     rev: v0.21.0
     hooks:
       - id: yamlfmt
-        files: ^charts/[^/]+/[^/]+\.ya?ml$
+        exclude: ^charts/[^/]+/(templates|files)/
 
   # same rules as "ct lint" in CI (.yamllint.yaml)
   - repo: https://github.com/adrienverge/yamllint
