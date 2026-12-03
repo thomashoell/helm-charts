@@ -28,7 +28,7 @@ jobs:
       - name: Version charts
         id: version
         # v1.4.0 is the first release with @semantic-release/exec (prepareCmd in .releaserc.json)
-        uses: dreitier/shared-ci-components/multi-semantic-release@58a8cb9e21175302f10c5254d74e55c9af22485e # v1.4.0
+        uses: dreitier/shared-ci-components/multi-semantic-release@63f125de60784d11b85513fe89103bfc48f7f1c0 # v1.4.1
         with:
           app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -43,7 +43,7 @@ jobs:
 
       # the action's checkout doesn't persist credentials; main now includes the release commits
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
@@ -59,7 +59,7 @@ jobs:
           git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
       - name: Install Helm
-        uses: azure/setup-helm@v5
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
           version: v3.22.1
 
@@ -97,7 +97,7 @@ jobs:
       # ("latest_tag: unbound variable", fixed on main but not released yet)
       - name: Install chart-releaser
         if: steps.package.outputs.packaged == 'true'
-        uses: helm/chart-releaser-action@v1.9.0
+        uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
         with:
           install_only: true
 
