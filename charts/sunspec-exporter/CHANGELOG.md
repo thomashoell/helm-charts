@@ -1,3 +1,9 @@
+## sunspec-exporter [1.0.3](https://github.com/thomashoell/helm-charts/compare/sunspec-exporter-1.0.2...sunspec-exporter-1.0.3) (2026-12-03)
+
+### Bug Fixes
+
+* **sunspec-exporter:** update sunspec-exporter to 1.0.4 ([#49](https://github.com/thomashoell/helm-charts/issues/49)) ([eeaa76d](https://github.com/thomashoell/helm-charts/commit/eeaa76d13de8656d94082c46c407f75603bef73c))
+
 ## sunspec-exporter [1.0.2](https://github.com/thomashoell/helm-charts/compare/sunspec-exporter-1.0.1...sunspec-exporter-1.0.2) (2026-12-02)
 
 ### Bug Fixes
