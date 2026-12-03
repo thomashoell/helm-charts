@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "helm-charts: images in values.yaml (image.repository/image.tag) and chart dependencies in Chart.yaml, GitHub Actions, pre-commit hooks. fix(deps) releases a patch version of the affected chart, ci(deps) nothing.",
+  "extends": [
+    "github>dreitier/shared-ci-components//renovate/default",
+    "github>dreitier/shared-ci-components//renovate/ci-tooling",
+    "github>dreitier/shared-ci-components//renovate/automerge-patch"
+  ],
+  "packageRules": [
+    {
+      "description": "Images and chart dependencies → fix(deps): semantic-release creates a patch release of the affected chart",
+      "matchFileNames": [
+        "charts/**"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Updated right after each release of the image by .github/workflows/update-sunspec-exporter.yaml and update-reloading.yaml",
+      "matchPackageNames": [
+        "**/sunspec-exporter",
+        "**/reloading"
+      ],
+      "enabled": false
+    }
+  ]
+}

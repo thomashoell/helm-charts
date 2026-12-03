@@ -2,7 +2,7 @@
 # Called by semantic-release (@semantic-release/exec prepareCmd) in the chart directory.
 #   $1: next chart version
 # - sets "version" in Chart.yaml
-# - syncs "appVersion" from the image tag in values.yaml, which Dependabot keeps up to date.
+# - syncs "appVersion" from the image tag in values.yaml, which Renovate keeps up to date.
 #   Default path is .image.tag; charts can override it with the Chart.yaml annotation
 #   thomashoell.github.io/app-version-from (e.g. ".server.image.tag").
 set -euo pipefail

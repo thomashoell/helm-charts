@@ -37,7 +37,7 @@ Same pipeline as [dreitier/helm-charts](https://github.com/dreitier/helm-charts)
   `CHANGELOG.md`, tags `<chart>-<version>` and pushes with the GitHub App `thomashoell-release-bot` (the only
   actor allowed to push to `main`).
 - chart-releaser packages unreleased versions, creates the GitHub release and updates `index.yaml` on `gh-pages`.
-- Dependabot keeps image tags, chart dependencies, actions and pre-commit hooks up to date – except the images
+- Renovate keeps image tags, chart dependencies, actions and pre-commit hooks up to date – except the images
   of sunspec-exporter and reloading: their release workflows send a `repository_dispatch`
   (`sunspec-exporter-released`, `reloading-released`), and `update-sunspec-exporter.yaml` /
   `update-reloading.yaml` open or update the PR `update/<chart>` that bumps `image.tag`
