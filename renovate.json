@@ -21,6 +21,16 @@
         "**/reloading"
       ],
       "enabled": false
+    },
+    {
+      "description": "Helm of the workflows (version of azure/setup-helm) stays on 3.x: the charts are linted, packaged and published with Helm 3 – move to Helm 4 by hand",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "helm"
+      ],
+      "allowedVersions": "<4"
     }
   ]
 }
