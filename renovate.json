@@ -23,14 +23,15 @@
       "enabled": false
     },
     {
-      "description": "Helm of the workflows (version of azure/setup-helm) stays on 3.x: the charts are linted, packaged and published with Helm 3 – move to Helm 4 by hand",
+      "description": "Helm of the workflows (version of azure/setup-helm): its own PR instead of the GitHub Actions group – the PR checks don't exercise packaging and publishing, so a new Helm version gets a look. Stays on 3.x: move to Helm 4 by hand",
       "matchManagers": [
         "github-actions"
       ],
       "matchDepNames": [
         "helm"
       ],
-      "allowedVersions": "<4"
+      "allowedVersions": "<4",
+      "groupName": "Helm"
     }
   ]
 }
