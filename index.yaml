@@ -2,6 +2,28 @@ apiVersion: v1
 entries:
   reloading:
   - apiVersion: v2
+    appVersion: 1.36.0
+    created: "2026-12-11T15:15:12.518736709Z"
+    description: Digital reloading logbook - components, loads, case and cartridge
+      batches, velocity series
+    digest: 039cd707246f64c885d9d0cbf50c1e6e2b773e2ac285541878c356cd9994191a
+    home: https://github.com/thomashoell/reloading
+    keywords:
+    - reloading
+    - logbook
+    - spring-boot
+    - keycloak
+    - oidc
+    kubeVersion: '>=1.21.0-0'
+    name: reloading
+    sources:
+    - https://github.com/thomashoell/reloading
+    - https://github.com/thomashoell/helm-charts
+    type: application
+    urls:
+    - https://github.com/thomashoell/helm-charts/releases/download/reloading-1.35.0/reloading-1.35.0.tgz
+    version: 1.35.0
+  - apiVersion: v2
     appVersion: 1.35.0
     created: "2026-12-11T14:29:52.665533532Z"
     description: Digital reloading logbook - components, loads, case and cartridge
@@ -872,4 +894,4 @@ entries:
     urls:
     - https://github.com/thomashoell/helm-charts/releases/download/sunspec-exporter-1.0.0/sunspec-exporter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-11T14:29:52.665777812Z"
+generated: "2026-12-11T15:15:12.518957927Z"
