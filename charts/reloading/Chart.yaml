@@ -7,9 +7,9 @@ type: application
 kubeVersion: ">=1.21.0-0"
 
 # set by semantic-release (.github/scripts/prepare-chart-release.sh)
-version: 1.37.2
+version: 1.37.3
 # synced from image.tag in values.yaml on every release
-appVersion: "1.38.2"
+appVersion: "1.38.3"
 
 home: https://github.com/thomashoell/reloading
 sources:
