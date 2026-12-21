@@ -927,6 +927,20 @@ entries:
     version: 1.0.0
   sunspec-exporter:
   - apiVersion: v2
+    appVersion: 1.0.6
+    created: "2026-12-21T18:17:28.459867219Z"
+    description: Prometheus exporter for SunSpec/Modbus PV inverters
+    digest: 4d1c4909c3a329053d791f96b7a23c35beaa05e48aaa01c7c021a235e94dcb8f
+    home: https://github.com/thomashoell/sunspec-exporter
+    name: sunspec-exporter
+    sources:
+    - https://github.com/thomashoell/sunspec-exporter
+    - https://github.com/thomashoell/helm-charts
+    type: application
+    urls:
+    - https://github.com/thomashoell/helm-charts/releases/download/sunspec-exporter-1.0.5/sunspec-exporter-1.0.5.tgz
+    version: 1.0.5
+  - apiVersion: v2
     appVersion: 1.0.5
     created: "2026-12-20T19:32:01.893942742Z"
     description: Prometheus exporter for SunSpec/Modbus PV inverters
@@ -996,4 +1010,4 @@ entries:
     urls:
     - https://github.com/thomashoell/helm-charts/releases/download/sunspec-exporter-1.0.0/sunspec-exporter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-20T19:32:01.894001292Z"
+generated: "2026-12-21T18:17:28.459929143Z"
